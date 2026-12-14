@@ -68,9 +68,9 @@ function renderOut(host, orgName) {
       <div class="flex"><h3 style="margin:0">External competitiveness — ${orgName}</h3><span class="spacer"></span>
         <span class="note mono">${AGG[R.aggregate]} · ${R.lens} lens · market ×${(1 + R.rm / 100).toFixed(3)} · salaries ×${(1 + R.rs / 100).toFixed(3)}</span></div>
       <div id="chart"></div><div class="tip" id="tip"></div>
-      <div class="legend"><span><i style="background:#D6E0EE"></i>P10–P90</span><span><i style="background:#A9C5F5"></i>P25–P75</span>
-        <span><i style="background:#1A63E8;height:3px"></i>Median (P50)</span><span><i style="background:#148A5C;border-radius:50%"></i>At/above P50</span>
-        <span><i style="background:#B8860B;border-radius:50%"></i>P25–P50</span><span><i style="background:#C23B3B;border-radius:50%"></i>Below P25</span></div>
+      <div class="legend"><span><i style="background:#d9dee7"></i>P10–P90</span><span><i style="background:#a9bddc"></i>P25–P75</span>
+        <span><i style="background:#2e5c9a;height:3px"></i>Median (P50)</span><span><i style="background:#2e8b57;border-radius:50%"></i>At/above P50</span>
+        <span><i style="background:#e0a93b;border-radius:50%"></i>P25–P50</span><span><i style="background:#c0392b;border-radius:50%"></i>Below P25</span></div>
     </div>
     <div class="card" style="margin-top:16px">
       <div class="flex" style="margin-bottom:10px"><h3 style="margin:0">Incumbent detail</h3><span class="spacer"></span>
@@ -121,16 +121,16 @@ function drawChart(host, tip, d) {
   const step = Math.pow(10, Math.floor(Math.log10(ymax / 5))); const tick = [1, 2, 5, 10].map(f => f * step).find(t => ymax / t <= 8);
   const yt = []; for (let v = 0; v <= ymax; v += tick) yt.push(v);
   const labels = {}; state.levels.forEach(l => (labels[l.spine] ||= []).push(l.id));
-  const color = r => r.pay >= r.p50 ? '#148A5C' : r.pay >= r.p25 ? '#B8860B' : '#C23B3B';
+  const color = r => r.pay >= r.p50 ? '#2e8b57' : r.pay >= r.p25 ? '#e0a93b' : '#c0392b';
   // jitter incumbents sharing a spine
   const seen = {};
   const pts = rows.map(r => { const n = seen[r.spine] = (seen[r.spine] || 0) + 1; return { r, x: X(r.spine) + ((n % 2 ? 1 : -1) * Math.floor(n / 2) * 7), y: Y(r.pay) }; });
   host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Incumbent pay versus market percentile curves">
     ${yt.map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EDF1F7"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#5B6B85">${fmtK(v)}</text>`).join('')}
     ${sps.map(sp => `<line x1="${X(sp)}" x2="${X(sp)}" y1="${m.t}" y2="${H - m.b}" stroke="#F3F6FA"/><text x="${X(sp)}" y="${H - m.b + 16}" text-anchor="middle" font-size="11" fill="#5B6B85">${(labels[sp] || []).join('/')}</text><text x="${X(sp)}" y="${H - m.b + 30}" text-anchor="middle" font-size="9" fill="#9FB0C9">${sp}</text>`).join('')}
-    <path d="${band('p90', 'p10')}" fill="#D6E0EE" opacity=".8"/>
-    <path d="${band('p75', 'p25')}" fill="#A9C5F5" opacity=".75"/>
-    <path d="${line('p50')}" fill="none" stroke="#1A63E8" stroke-width="2.5"/>
+    <path d="${band('p90', 'p10')}" fill="#d9dee7" opacity=".8"/>
+    <path d="${band('p75', 'p25')}" fill="#a9bddc" opacity=".75"/>
+    <path d="${line('p50')}" fill="none" stroke="#2e5c9a" stroke-width="2.5"/>
     ${pts.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="${color(p.r)}" stroke="#fff" stroke-width="2" data-i="${i}" style="cursor:pointer"/>`).join('')}
     <text x="${m.l}" y="${H - 4}" font-size="10" fill="#5B6B85" letter-spacing="1">CPS LEVEL (SPINE) →</text>
   </svg>`;

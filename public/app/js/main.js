@@ -18,15 +18,24 @@ export async function refreshMeta() {
   const n = state.meta.recordCounts.pending || 0;
   const b = document.getElementById('queueBadge');
   b.textContent = n; b.hidden = !n;
+  document.getElementById('sideCycle').textContent = state.meta.openCycle;
+  document.getElementById('sideCatalog').textContent = 'v' + state.meta.catalogVersion + ' · ' + state.meta.jobs + ' jobs';
 }
+
+const side = document.getElementById('side'), scrim = document.getElementById('scrim');
+const setMenu = open => { side.classList.toggle('open', open); scrim.classList.toggle('show', open); document.body.classList.toggle('menu-open', open); };
 
 let current = 0;
 async function route() {
   const [name, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
   const view = VIEWS[name] || overview;
   const token = ++current;
-  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.v === (name || 'overview')));
-  document.getElementById('tabs').classList.remove('open');
+  document.querySelectorAll('#tabs a').forEach(a => {
+    const on = a.dataset.v === (VIEWS[name] ? name || 'overview' : 'overview');
+    a.classList.toggle('active', on);
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  });
+  setMenu(false);
   el.innerHTML = '<div class="loading">Loading…</div>';
   try {
     await view(el, rest.map(decodeURIComponent), () => token === current);
@@ -39,7 +48,10 @@ async function route() {
 }
 
 async function boot() {
-  document.getElementById('burger').onclick = () => document.getElementById('tabs').classList.toggle('open');
+  document.getElementById('burger').onclick = () => setMenu(true);
+  document.getElementById('sideClose').onclick = () => setMenu(false);
+  scrim.onclick = () => setMenu(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   const [levels, questions] = await Promise.all([api('/catalog/levels'), api('/catalog/questions'), refreshMeta()]);
   state.levels = levels;
   state.levelIndex = Object.fromEntries(levels.map(l => [l.id, l]));

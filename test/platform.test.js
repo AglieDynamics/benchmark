@@ -86,6 +86,13 @@ test('send: signed bundle of aggregated dashboards, both lenses, logged', async 
   assert.equal(b.synthetic, true);
   assert.equal(b.dashboards.length, 6, '2 lenses × 3 aggregates');
   assert.deepEqual([...new Set(b.dashboards.map(d => d.lens))].sort(), ['pulse', 'record']);
+  // Market Pulse never carries extremes, averages or employer counts
+  for (const d of b.dashboards.filter(d => d.lens === 'pulse'))
+    for (const sl of d.sublevels) {
+      assert.equal(sl.market.min, null); assert.equal(sl.market.max, null); assert.equal(sl.market.average, null);
+      assert.equal(sl.samples.firms, 0);
+      assert.ok(sl.market.median > 0);
+    }
   // aggregated only: no incumbent-level fields anywhere
   assert.ok(!/"(name|title|base_annual|email|participant|organization)"/.test(JSON.stringify(b)));
   // round-trips through the platform importer

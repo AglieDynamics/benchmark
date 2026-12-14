@@ -41,7 +41,10 @@ export function buildBundle(db, cycleId) {
     for (const aggregate of ['base', 'tcc', 'tdc']) {
       const cells = {};
       for (const r of rows.filter(x => x.lens === lens && x.aggregate === aggregate))
-        (cells[r.level_id] ||= {})[aggregate] = { p10: r.p10, p25: r.p25, p50: r.p50, p75: r.p75, p90: r.p90, avg: r.avg, nco: r.n_companies, ninc: r.n_incumbents };
+        // Market Pulse publishes P25/P50/P75 only (BUSINESS_RULES §7): extremes and employer counts never leave on that lens.
+        (cells[r.level_id] ||= {})[aggregate] = lens === 'pulse'
+          ? { p10: null, p25: r.p25, p50: r.p50, p75: r.p75, p90: null, avg: null, nco: 0, ninc: r.n_incumbents }
+          : { p10: r.p10, p25: r.p25, p50: r.p50, p75: r.p75, p90: r.p90, avg: r.avg, nco: r.n_companies, ninc: r.n_incumbents };
       if (!Object.keys(cells).length) continue;
       dashboards.push(exportPlatformDashboard({ cells, levels: engine.levels, aggregate, lens, cycleId, catalogVersion: CATALOG_VERSION }));
     }

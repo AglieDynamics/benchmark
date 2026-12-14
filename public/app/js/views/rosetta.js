@@ -17,7 +17,7 @@ export default async function rosetta(el, _, alive) {
       <p class="note" style="margin-bottom:10px">Click any value to load it into the converter.</p>
       <div class="scroll"><table class="t">
       <thead><tr><th>CPS</th><th>Spine</th>${sys.map(([, v]) => h`<th>${v.label}</th>`)}</tr></thead>
-      <tbody>${t.rows.map(r => h`<tr><td><span class="pill b">${r.cps}</span> <span class="note">${state.levelIndex[r.cps]?.name}</span></td><td>${state.levelIndex[r.cps]?.spine}</td>
+      <tbody>${t.rows.map(r => h`<tr data-cps="${r.cps}"><td><span class="pill b">${r.cps}</span> <span class="note">${state.levelIndex[r.cps]?.name}</span></td><td>${state.levelIndex[r.cps]?.spine}</td>
         ${sys.map(([k, v]) => h`<td class="mono note"><a href="#" data-sys="${k}" data-val="${r[v.key]}">${r[v.key]}</a></td>`)}</tr>`)}</tbody></table></div>
       <p class="note" style="margin-top:10px">Derived from ${t.attribution}.</p></div>`;
   const $sys = el.querySelector('#sys'), $lvl = el.querySelector('#lvl'), $res = el.querySelector('#res');
@@ -34,8 +34,13 @@ export default async function rosetta(el, _, alive) {
     try {
       const r = await api(`/rosetta/convert?system=${$sys.value}&level=${encodeURIComponent(level)}`);
       if (my !== seq) return;
-      $res.innerHTML = html`<div class="flex"><span class="note">${t.systems[$sys.value].label} <b>${level}</b> → CPS level</span><span class="pill b" style="font-size:14px">${r.cpsLevel}</span>
-        <b>${r.name}</b><span class="note">spine ${r.spine} · indicative ${r.indicative}</span></div>`;
+      const row = r.readAcross;
+      $res.innerHTML = html`<div class="result flash">
+        <div class="flex"><span class="note">${t.systems[$sys.value].label} <b>${level}</b> →</span>
+          <span class="pill b" style="font-size:15px">${r.cpsLevel}</span><b>${r.name}</b>
+          <span class="note">spine ${r.spine} · indicative ${r.indicative}</span></div>
+        <div class="grid3" style="margin-top:12px;gap:8px">${sys.map(([k, v]) => h`<div class="ra ${k === $sys.value ? 'on' : ''}"><span class="note">${v.label}</span><b class="mono">${row[v.key]}</b></div>`)}</div></div>`;
+      el.querySelectorAll('tr[data-cps]').forEach(tr => tr.classList.toggle('hl', tr.dataset.cps === r.cpsLevel));
     } catch (e) {
       if (my !== seq) return;
       $res.innerHTML = html`<span class="pill r">No match</span> <span class="note">${e.message}. Pick a value from the list or the table below.</span>`;
@@ -45,7 +50,11 @@ export default async function rosetta(el, _, alive) {
   $lvl.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(go, 250); });
   $lvl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
   $sys.addEventListener('change', () => { fillList(); $lvl.value = ''; $lvl.focus(); $res.innerHTML = '<span class="note">Enter or pick a level.</span>'; });
-  el.querySelector('#go').addEventListener('click', go);
+  el.querySelector('#go').addEventListener('click', async e => {
+    clearTimeout(timer); e.target.disabled = true; e.target.textContent = 'Converting…';
+    await go();
+    e.target.disabled = false; e.target.textContent = 'Convert →';
+  });
   el.querySelectorAll('a[data-sys]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault(); $sys.value = a.dataset.sys; fillList(); $lvl.value = a.dataset.val; go();
     $lvl.scrollIntoView({ behavior: 'smooth', block: 'center' });

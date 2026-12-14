@@ -25,13 +25,13 @@ main.wrap{flex:1;padding:32px 24px 72px;outline:none}
 .brand .word span{color:var(--cyan)}
 .brand .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--slate-light);text-transform:uppercase;border:1px solid var(--line-dark);border-radius:999px;padding:3px 10px}
 .tabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
-.tabs a{color:rgba(255,255,255,.72);font-size:13px;font-weight:500;padding:8px 12px;border-radius:8px;transition:.15s;white-space:nowrap}
+.tabs a{color:rgba(255,255,255,.72);font-size:13px;font-weight:500;padding:8px 10px;border-radius:8px;transition:.15s;white-space:nowrap}
 .tabs a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .tabs a.active{background:var(--grad);color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(26,99,232,.4)}
 .badge{display:inline-block;min-width:18px;padding:0 6px;border-radius:999px;background:var(--cyan);color:var(--navy-950);font-size:11px;font-weight:700;text-align:center;margin-left:4px}
 .burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:6px}
 .burger span{display:block;width:22px;height:2px;background:#fff;margin:5px 0}
-@media (max-width:1100px){
+@media (max-width:1320px){
   .burger{display:block}
   .tabs{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy-950);flex-direction:column;padding:10px 16px 16px}
   .tabs.open{display:flex}
@@ -149,4 +149,15 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .subtabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--slate)}
 .subtabs button.on{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
 details summary{cursor:pointer;font-weight:600}
+.result{border:1px solid rgba(26,99,232,.25);background:rgba(26,99,232,.03);border-radius:10px;padding:14px 16px}
+.ra{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.ra.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(26,99,232,.12)}
+.flash{animation:flash .6s ease}
+@keyframes flash{0%{background:rgba(34,182,245,.25)}100%{background:rgba(26,99,232,.03)}}
+tr.hl td{background:rgba(34,182,245,.12)!important}
 .loading{color:var(--slate);padding:24px 0}
+.tabs a.ext{color:var(--cyan)}
+.brand .tag{white-space:nowrap}
+@media (max-width:1560px){.brand .tag{display:none}}
+.tabs{flex-wrap:nowrap}
+@media (max-width:1320px){.tabs{flex-wrap:wrap}}

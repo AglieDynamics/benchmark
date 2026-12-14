@@ -1,0 +1,605 @@
+{
+ "note": "full ICT incumbent roster (titles + Hay reference levels, no pay)",
+ "rows": [
+  {
+   "jobTitle": "Chief executive officer",
+   "hayPoints": 1384,
+   "hayRefLevel": 23
+  },
+  {
+   "jobTitle": "Chief property officer",
+   "hayPoints": 968,
+   "hayRefLevel": 21
+  },
+  {
+   "jobTitle": "Head of corporate finance & business development",
+   "hayPoints": 968,
+   "hayRefLevel": 21
+  },
+  {
+   "jobTitle": "Executive director, projects & engineering",
+   "hayPoints": 968,
+   "hayRefLevel": 21
+  },
+  {
+   "jobTitle": "Healthcare business development manager (overseas)",
+   "hayPoints": 968,
+   "hayRefLevel": 21
+  },
+  {
+   "jobTitle": "Chief financial officer",
+   "hayPoints": 968,
+   "hayRefLevel": 21
+  },
+  {
+   "jobTitle": "Construction director",
+   "hayPoints": 674,
+   "hayRefLevel": 19
+  },
+  {
+   "jobTitle": "Advisor to the ceo",
+   "hayPoints": 674,
+   "hayRefLevel": 19
+  },
+  {
+   "jobTitle": "Design director",
+   "hayPoints": 674,
+   "hayRefLevel": 19
+  },
+  {
+   "jobTitle": "Finance manager",
+   "hayPoints": 566,
+   "hayRefLevel": 18
+  },
+  {
+   "jobTitle": "Hr & admin manager",
+   "hayPoints": 566,
+   "hayRefLevel": 18
+  },
+  {
+   "jobTitle": "Head of investment research & analyst",
+   "hayPoints": 566,
+   "hayRefLevel": 18
+  },
+  {
+   "jobTitle": "Manager \u2013 assets management",
+   "hayPoints": 566,
+   "hayRefLevel": 18
+  },
+  {
+   "jobTitle": "Property & facilities director",
+   "hayPoints": 566,
+   "hayRefLevel": 18
+  },
+  {
+   "jobTitle": "Legal advisor",
+   "hayPoints": 566,
+   "hayRefLevel": 18
+  },
+  {
+   "jobTitle": "Senior project manager",
+   "hayPoints": 478,
+   "hayRefLevel": 17
+  },
+  {
+   "jobTitle": "Head of facilities management",
+   "hayPoints": 478,
+   "hayRefLevel": 17
+  },
+  {
+   "jobTitle": "It manager",
+   "hayPoints": 478,
+   "hayRefLevel": 17
+  },
+  {
+   "jobTitle": "Budgeting & mis manager",
+   "hayPoints": 478,
+   "hayRefLevel": 17
+  },
+  {
+   "jobTitle": "Investment manager",
+   "hayPoints": 478,
+   "hayRefLevel": 17
+  },
+  {
+   "jobTitle": "Head of property and leasing",
+   "hayPoints": 478,
+   "hayRefLevel": 17
+  },
+  {
+   "jobTitle": "Senior project manager",
+   "hayPoints": 478,
+   "hayRefLevel": 17
+  },
+  {
+   "jobTitle": "Head of retail operations",
+   "hayPoints": 478,
+   "hayRefLevel": 17
+  },
+  {
+   "jobTitle": "Senior revenue & a/r accountant",
+   "hayPoints": 342,
+   "hayRefLevel": 15
+  },
+  {
+   "jobTitle": "Facilities manager",
+   "hayPoints": 342,
+   "hayRefLevel": 15
+  },
+  {
+   "jobTitle": "Senior risk management officer",
+   "hayPoints": 342,
+   "hayRefLevel": 15
+  },
+  {
+   "jobTitle": "Commercial / contracts manager",
+   "hayPoints": 342,
+   "hayRefLevel": 15
+  },
+  {
+   "jobTitle": "Senior hr & administration officer",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Cash management accountant",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Quantity surveyor",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Head of remote area section",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Hr officer",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Hr officer",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Senior a/p accountant & treasury management",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Senior quantity surveyor",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Risk management officer",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Senior mechanical engineer",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "General ledger accountant",
+   "hayPoints": 291,
+   "hayRefLevel": 14
+  },
+  {
+   "jobTitle": "Government relations officer",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "It engineer",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Government relations officer",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Technical supervisor",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Assistant facilities manager",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Executive assistant - ceo's office",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Senior g/l & fixed asset accountant",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Assistant facilities manager",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Senior g/l & fixed asset accountant",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Mep engineer",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Senior oracle application analyst",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Assistant facilities manager",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Crm engineer",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Senior application developer",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Database administrator",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Accountant",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Auditor",
+   "hayPoints": 248,
+   "hayRefLevel": 13
+  },
+  {
+   "jobTitle": "Accounts payable accountant",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Documents controller",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Facilities executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Facilities executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Facilities executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Secretary",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Executive assistant",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Revenue & a/r accountant",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Administration officer",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "It administrator",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Hr & administration officer",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Security officer",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Secretary/document controller",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Noc expeditor",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Facilities executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Secretary",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Assistant property manager",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Facilities administrator",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Property executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Administrator",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Assistant property manager",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Crm executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Property executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Property executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Property executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Branding officer",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Security & hse manager",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Property executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Assistant property manager",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Property executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Property executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Retail operations executive",
+   "hayPoints": 176,
+   "hayRefLevel": 11
+  },
+  {
+   "jobTitle": "Purchasing officer",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Receptionist / typist",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Electrician",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Purchasing officer",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Receptionist / typist",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Customer service representative",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Customer service representative",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Customer service representative",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Receptionist / typist",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Customer service representative",
+   "hayPoints": 148,
+   "hayRefLevel": 10
+  },
+  {
+   "jobTitle": "Driver",
+   "hayPoints": 124,
+   "hayRefLevel": 9
+  },
+  {
+   "jobTitle": "Service representative",
+   "hayPoints": 124,
+   "hayRefLevel": 9
+  },
+  {
+   "jobTitle": "Service representative",
+   "hayPoints": 124,
+   "hayRefLevel": 9
+  },
+  {
+   "jobTitle": "It technician",
+   "hayPoints": 124,
+   "hayRefLevel": 9
+  },
+  {
+   "jobTitle": "Office boy",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Office boy",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Office boy",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Office boy",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Watchman",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Office boy",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Office boy",
+   "hayPoints": 106,
+   "hayRefLevel": 8
+  },
+  {
+   "jobTitle": "Cleaner",
+   "hayPoints": 91,
+   "hayRefLevel": 7
+  },
+  {
+   "jobTitle": "Cleaner",
+   "hayPoints": 91,
+   "hayRefLevel": 7
+  },
+  {
+   "jobTitle": "Cleaner",
+   "hayPoints": 91,
+   "hayRefLevel": 7
+  }
+ ]
+}

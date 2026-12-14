@@ -1,0 +1,267 @@
+{
+ "name": "Gulf Digital Capital LLC",
+ "currency": "USD",
+ "incumbents": [
+  {
+   "name": "A. Rahman",
+   "title": "Chief Executive Officer",
+   "lvl": "E3",
+   "dept": "Executive",
+   "base": 1105000,
+   "bonus": 514305,
+   "equity": 1056115
+  },
+  {
+   "name": "M. Haddad",
+   "title": "Chief Financial Officer",
+   "lvl": "E2",
+   "dept": "Finance",
+   "base": 757500,
+   "bonus": 297839,
+   "equity": 640507
+  },
+  {
+   "name": "S. Petrov",
+   "title": "Head of Engineering",
+   "lvl": "M6",
+   "dept": "Engineering",
+   "base": 392000,
+   "bonus": 155595,
+   "equity": 176219
+  },
+  {
+   "name": "L. Nakamura",
+   "title": "Principal Protocol Architect",
+   "lvl": "P6",
+   "dept": "Engineering",
+   "base": 229000,
+   "bonus": 75686,
+   "equity": 65070
+  },
+  {
+   "name": "D. Okoye",
+   "title": "Senior Smart Contract Engineer",
+   "lvl": "P4",
+   "dept": "Engineering",
+   "base": 125000,
+   "bonus": 24241,
+   "equity": 44561
+  },
+  {
+   "name": "J. Virtanen",
+   "title": "Senior Smart Contract Engineer",
+   "lvl": "P4",
+   "dept": "Engineering",
+   "base": 148000,
+   "bonus": 36697,
+   "equity": 45060
+  },
+  {
+   "name": "R. Costa",
+   "title": "Smart Contract Engineer",
+   "lvl": "P3",
+   "dept": "Engineering",
+   "base": 88500,
+   "bonus": 26615,
+   "equity": 18104
+  },
+  {
+   "name": "K. Yilmaz",
+   "title": "Smart Contract Auditor",
+   "lvl": "P4",
+   "dept": "Engineering",
+   "base": 164500,
+   "bonus": 39213,
+   "equity": 56778
+  },
+  {
+   "name": "T. Novak",
+   "title": "Staff Backend Engineer",
+   "lvl": "P5",
+   "dept": "Engineering",
+   "base": 195000,
+   "bonus": 58518,
+   "equity": 95488
+  },
+  {
+   "name": "P. Mehta",
+   "title": "Senior Backend Engineer",
+   "lvl": "P4",
+   "dept": "Engineering",
+   "base": 154000,
+   "bonus": 33605,
+   "equity": 36156
+  },
+  {
+   "name": "E. Johansson",
+   "title": "Backend Engineer",
+   "lvl": "P3",
+   "dept": "Engineering",
+   "base": 103000,
+   "bonus": 23897,
+   "equity": 42429
+  },
+  {
+   "name": "N. Ivanova",
+   "title": "Backend Engineer",
+   "lvl": "P3",
+   "dept": "Engineering",
+   "base": 94000,
+   "bonus": 19297,
+   "equity": 28092
+  },
+  {
+   "name": "C. Dubois",
+   "title": "DevOps Engineer",
+   "lvl": "P3",
+   "dept": "Engineering",
+   "base": 117500,
+   "bonus": 28154,
+   "equity": 37638
+  },
+  {
+   "name": "H. Tanaka",
+   "title": "Senior Security Engineer",
+   "lvl": "P4",
+   "dept": "Engineering",
+   "base": 134000,
+   "bonus": 43256,
+   "equity": 75587
+  },
+  {
+   "name": "F. Rossi",
+   "title": "Associate Data Analyst",
+   "lvl": "P2",
+   "dept": "Data",
+   "base": 81500,
+   "bonus": 12201,
+   "equity": 14098
+  },
+  {
+   "name": "G. Kim",
+   "title": "Associate Data Analyst",
+   "lvl": "P2",
+   "dept": "Data",
+   "base": 69000,
+   "bonus": 12351,
+   "equity": 18068
+  },
+  {
+   "name": "V. Silva",
+   "title": "Engineering Manager",
+   "lvl": "M3",
+   "dept": "Engineering",
+   "base": 206000,
+   "bonus": 67495,
+   "equity": 59210
+  },
+  {
+   "name": "B. Nielsen",
+   "title": "Head of Digital Asset Treasury",
+   "lvl": "M5",
+   "dept": "Finance",
+   "base": 303000,
+   "bonus": 83544,
+   "equity": 97209
+  },
+  {
+   "name": "Z. Haque",
+   "title": "Crypto Treasury Analyst",
+   "lvl": "P2",
+   "dept": "Finance",
+   "base": 75000,
+   "bonus": 18370,
+   "equity": 20926
+  },
+  {
+   "name": "O. Farouk",
+   "title": "Compliance Manager \u2014 Digital Assets",
+   "lvl": "M3",
+   "dept": "Compliance",
+   "base": 158000,
+   "bonus": 46247,
+   "equity": 87271
+  },
+  {
+   "name": "I. Kovacs",
+   "title": "Crypto Compliance Officer",
+   "lvl": "P3",
+   "dept": "Compliance",
+   "base": 101000,
+   "bonus": 29680,
+   "equity": 37333
+  },
+  {
+   "name": "W. Zhang",
+   "title": "Sales Director",
+   "lvl": "M5",
+   "dept": "Sales",
+   "base": 345500,
+   "bonus": 118435,
+   "equity": 251191
+  },
+  {
+   "name": "Y. Alvarez",
+   "title": "Enterprise Account Executive",
+   "lvl": "P4",
+   "dept": "Sales",
+   "base": 175500,
+   "bonus": 48698,
+   "equity": 53005
+  },
+  {
+   "name": "Q. Osei",
+   "title": "Account Executive",
+   "lvl": "P3",
+   "dept": "Sales",
+   "base": 110000,
+   "bonus": 28362,
+   "equity": 52324
+  },
+  {
+   "name": "U. Lindgren",
+   "title": "Total Rewards Specialist",
+   "lvl": "P3",
+   "dept": "HR",
+   "base": 93000,
+   "bonus": 22618,
+   "equity": 40222
+  },
+  {
+   "name": "X. Moreau",
+   "title": "HR Manager / Business Partner",
+   "lvl": "M3",
+   "dept": "HR",
+   "base": 173000,
+   "bonus": 37729,
+   "equity": 89046
+  },
+  {
+   "name": "J. Said",
+   "title": "Customer Support Specialist",
+   "lvl": "S3",
+   "dept": "Operations",
+   "base": 47000,
+   "bonus": 9170,
+   "equity": 10468
+  },
+  {
+   "name": "L. Brka",
+   "title": "Customer Support Specialist",
+   "lvl": "S3",
+   "dept": "Operations",
+   "base": 45000,
+   "bonus": 7253,
+   "equity": 12338
+  },
+  {
+   "name": "M. Tadic",
+   "title": "Office Administrator",
+   "lvl": "S2",
+   "dept": "Operations",
+   "base": 43000,
+   "bonus": 6897,
+   "equity": 10256
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "factors": [
+  {
+   "f": "Knowledge & application",
+   "opts": [
+    [
+     "Learning the role; applies defined procedures",
+     1
+    ],
+    [
+     "Full command of own specialty; works independently",
+     3
+    ],
+    [
+     "Recognized expert; shapes methods for others",
+     5
+    ],
+    [
+     "Sets direction across a function or the firm",
+     7
+    ]
+   ]
+  },
+  {
+   "f": "Complexity & problem solving",
+   "opts": [
+    [
+     "Routine problems with known answers",
+     1
+    ],
+    [
+     "Varied problems; selects among known methods",
+     3
+    ],
+    [
+     "Novel, ambiguous problems; creates approaches",
+     5
+    ],
+    [
+     "Enterprise-level, abstract problems",
+     7
+    ]
+   ]
+  },
+  {
+   "f": "Discretion & impact",
+   "opts": [
+    [
+     "Errors caught quickly; limited impact",
+     1
+    ],
+    [
+     "Decisions affect own team or deliverable",
+     3
+    ],
+    [
+     "Decisions affect a function or product line",
+     5
+    ],
+    [
+     "Decisions move company results",
+     7
+    ]
+   ]
+  },
+  {
+   "f": "Collaboration & interaction",
+   "opts": [
+    [
+     "Mostly own team",
+     1
+    ],
+    [
+     "Cross-team coordination; some external contacts",
+     3
+    ],
+    [
+     "Negotiates with senior stakeholders / clients",
+     5
+    ],
+    [
+     "Represents the firm externally at senior level",
+     7
+    ]
+   ]
+  },
+  {
+   "f": "Supervision",
+   "opts": [
+    [
+     "Receives regular direction",
+     1
+    ],
+    [
+     "Works independently; no reports",
+     2
+    ],
+    [
+     "Leads people or a team (first-line)",
+     4
+    ],
+    [
+     "Manages managers / a function",
+     6
+    ],
+    [
+     "Leads a major function or the company",
+     8
+    ]
+   ]
+  },
+  {
+   "f": "Experience profile",
+   "opts": [
+    [
+     "0\u20132 years",
+     1
+    ],
+    [
+     "3\u20135 years",
+     2
+    ],
+    [
+     "6\u20139 years",
+     3
+    ],
+    [
+     "10\u201315 years",
+     5
+    ],
+    [
+     "15+ years",
+     7
+    ]
+   ]
+  }
+ ],
+ "note": "deriveLevel() in src/cps-engine.js consumes the chosen option values in order"
+}

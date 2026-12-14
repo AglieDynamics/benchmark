@@ -1,0 +1,27 @@
+# Render Blueprint — New → Blueprint → pick this repo.
+# One web service + a persistent disk for the SQLite database and evidence files.
+services:
+  - type: web
+    name: cryptopayscale
+    runtime: node
+    plan: starter            # persistent disks need a paid plan
+    region: frankfurt        # closest Render region to the Gulf; change if you prefer
+    buildCommand: npm test   # zero dependencies; the build is the test suite (fails the deploy if tests fail)
+    startCommand: node server/index.js
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    disk:
+      name: cps-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_TOKEN        # admin console password — read it in Render → Environment
+        generateValue: true
+      - key: LEDGER_KEY         # encrypts identities; generated once — never change it after launch
+        generateValue: true

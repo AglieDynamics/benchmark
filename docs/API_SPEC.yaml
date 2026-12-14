@@ -1,0 +1,351 @@
+openapi: 3.1.0
+info:
+  title: CPS Benchmark Module API
+  version: 1.0.0
+  description: >
+    Backend contract for the CryptoPayScale Benchmark Collection & Job
+    Slotting module. Business rules in docs/BUSINESS_RULES.md; reference
+    logic in src/cps-engine.js. All money values are annualised; currency
+    and effective date travel with every record.
+servers:
+  - url: /api/v1
+tags:
+  - { name: catalog }
+  - { name: slotting }
+  - { name: submissions }
+  - { name: market }
+  - { name: reports }
+  - { name: rosetta }
+
+paths:
+  /catalog/jobs:
+    get:
+      tags: [catalog]
+      summary: Search/browse benchmark jobs
+      parameters:
+        - { name: q, in: query, schema: { type: string }, description: free-text over title/function/area/description }
+        - { name: module, in: query, schema: { type: string, example: TEL } }
+        - { name: function, in: query, schema: { type: string } }
+        - { name: stream, in: query, schema: { type: string, enum: [E, M, P, T, S] } }
+        - { name: version, in: query, schema: { type: string, default: "1.0" } }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/CatalogJob" } }
+
+  /catalog/levels:
+    get:
+      tags: [catalog]
+      summary: Career grid
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Level" } }
+
+  /slotting/match:
+    post:
+      tags: [slotting]
+      summary: "Content test (test 1 of 2): score a role description against the catalog"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [description]
+              properties:
+                description: { type: string, minLength: 30 }
+                titleHint: { type: string }
+                topN: { type: integer, default: 5 }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    job: { $ref: "#/components/schemas/CatalogJob" }
+                    pct: { type: integer, description: "calibrated similarity; ≥75 auto, 60–74 review, <60 leveling-first" }
+                    band: { type: string, enum: [auto, review, leveling] }
+
+  /slotting/level:
+    post:
+      tags: [slotting]
+      summary: "Leveling test (test 2 of 2): derive a CPS level from six factor answers"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answers]
+              properties:
+                answers:
+                  type: array
+                  minItems: 6
+                  maxItems: 6
+                  items: { type: integer }
+                  description: chosen option values, in questionnaire order
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  level: { type: string, example: P4 }
+                  spine: { type: integer }
+
+  /submissions/individual:
+    post:
+      tags: [submissions]
+      summary: Individual wizard submission (T2/T3)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IndividualSubmission" }
+      responses:
+        "201":
+          description: Record created; gates run; status pending|quarantined
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RecordResult" }
+
+  /submissions/org:
+    post:
+      tags: [submissions]
+      summary: Organization bulk submission (T1) — parsed rows from workbench
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cycleId, rows]
+              properties:
+                cycleId: { type: string, example: Q1-2027 }
+                rows:
+                  type: array
+                  items: { $ref: "#/components/schemas/OrgRow" }
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted: { type: integer }
+                  review: { type: integer, description: rows parked in the review queue }
+                  quarantined: { type: integer }
+                  results: { type: array, items: { $ref: "#/components/schemas/RecordResult" } }
+
+  /submissions/{id}/evidence:
+    post:
+      tags: [submissions]
+      summary: Upload T2 evidence (payslip/contract) for verification
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+      responses: { "202": { description: queued for verification } }
+
+  /review-queue:
+    get:
+      tags: [submissions]
+      summary: Records in the 60–74% band or with level flags, for human review
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/RecordResult" } }
+  /review-queue/{id}/resolve:
+    post:
+      tags: [submissions]
+      summary: Reviewer confirms a slot (or re-slots to an alternative)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cpsCode]
+              properties:
+                cpsCode: { type: string }
+                note: { type: string }
+      responses: { "200": { description: resolved; decision appended to trust ledger } }
+
+  /market/cells:
+    get:
+      tags: [market]
+      summary: Published cuts (the only market data the UI ever reads)
+      parameters:
+        - { name: cycleId, in: query, required: true, schema: { type: string } }
+        - { name: lens, in: query, required: true, schema: { type: string, enum: [record, pulse] } }
+        - { name: aggregate, in: query, required: true, schema: { type: string, enum: [base, tcc, tdc] } }
+        - { name: level, in: query, schema: { type: string } }
+        - { name: country, in: query, schema: { type: string } }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/MarketCell" } }
+
+  /reports/feedback:
+    post:
+      tags: [reports]
+      summary: Benchmark feedback report for a set of incumbents (ICT format)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cycleId, lens, aggregate, incumbents]
+              properties:
+                cycleId: { type: string }
+                lens: { type: string, enum: [record, pulse] }
+                aggregate: { type: string, enum: [base, tcc, tdc] }
+                raiseMarketPct: { type: number, default: 0 }
+                raiseSalariesPct: { type: number, default: 0 }
+                incumbents:
+                  type: array
+                  items:
+                    type: object
+                    required: [levelId, pay]
+                    properties:
+                      name: { type: string }
+                      cpsCode: { type: string }
+                      levelId: { type: string }
+                      pay: { type: number }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  kpis:
+                    type: object
+                    properties:
+                      medianCompa: { type: number }
+                      belowP25: { type: integer }
+                      aboveP75: { type: integer }
+                      costToP50: { type: number }
+                  rows:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        pay: { type: number }
+                        p25: { type: number }
+                        p50: { type: number }
+                        p75: { type: number }
+                        compaP50: { type: number }
+                        position: { type: string, example: P38 }
+                        cellSample: { type: object, properties: { companies: {type: integer}, incumbents: {type: integer}, rolledUp: {type: boolean} } }
+                        flag: { type: string, enum: [below_p25, in_range, above_p75] }
+
+  /rosetta/convert:
+    get:
+      tags: [rosetta]
+      summary: Convert a level from any registered methodology to CPS
+      parameters:
+        - { name: system, in: query, required: true, schema: { type: string, enum: [radford, tcm, ipe, ggs, hay, gradar, cps] } }
+        - { name: level, in: query, required: true, schema: { type: string } }
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cpsLevel: { type: string, example: M3 }
+                  spine: { type: integer }
+                  readAcross: { type: object, description: full row across all systems }
+
+components:
+  schemas:
+    Level:
+      type: object
+      properties:
+        id: { type: string, example: P4 }
+        stream: { type: string, enum: [E, M, P, T, S] }
+        name: { type: string }
+        spine: { type: integer }
+    CatalogJob:
+      type: object
+      properties:
+        code: { type: string, example: CPS-TEL.NE.RFPO.P4 }
+        title: { type: string }
+        mod: { type: string }
+        fn: { type: string }
+        area: { type: string }
+        lvl: { type: string }
+        desc: { type: string }
+    OrgRow:
+      type: object
+      required: [title, description, base_annual, country]
+      properties:
+        title: { type: string }
+        description: { type: string }
+        level_system: { type: string, enum: [cps, radford, tcm, ipe, ggs, hay, gradar], default: cps }
+        level: { type: string }
+        base_annual: { type: number }
+        bonus_target_pct: { type: number }
+        equity_annual: { type: number }
+        country: { type: string }
+    IndividualSubmission:
+      type: object
+      required: [description, cpsCode, answers, baseAnnual, country, tier]
+      properties:
+        titleHint: { type: string }
+        description: { type: string }
+        cpsCode: { type: string, description: the confirmed match }
+        matchPct: { type: integer }
+        answers: { type: array, items: { type: integer }, minItems: 6, maxItems: 6 }
+        baseAnnual: { type: number }
+        bonusActual: { type: number }
+        equityAnnual: { type: number }
+        country: { type: string }
+        tier: { type: string, enum: [T2, T3] }
+    RecordResult:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        cpsCode: { type: string }
+        levelId: { type: string }
+        matchPct: { type: integer }
+        band: { type: string, enum: [auto, review, leveling] }
+        derivedLevel: { type: string }
+        levelDistance: { type: integer }
+        tier: { type: string, enum: [T1, T2, T3] }
+        gates:
+          type: array
+          items: { type: object, properties: { n: { type: string }, ok: { type: boolean } } }
+        status: { type: string, enum: [pending, accepted, quarantined] }
+    MarketCell:
+      type: object
+      properties:
+        levelId: { type: string }
+        aggregate: { type: string }
+        lens: { type: string }
+        p10: { type: number }
+        p25: { type: number }
+        p50: { type: number }
+        p75: { type: number }
+        p90: { type: number }
+        avg: { type: number }
+        nCompanies: { type: integer }
+        nIncumbents: { type: integer }
+        suppressed: { type: boolean }
+        rolledUpTo: { type: string, nullable: true }
+        catalogVersion: { type: string }
+        agedTo: { type: string, format: date }

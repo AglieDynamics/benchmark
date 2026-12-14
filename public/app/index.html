@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoPayScale — Benchmark Module</title>
+<meta name="description" content="CryptoPayScale Benchmark Collection & Job Slotting: slot jobs to the 502-job CPS catalog, submit pay data, and benchmark against published market cuts.">
+<link rel="icon" href="/app/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><img src="/app/logo.png" alt=""><span class="word">Crypto<span>PayScale</span></span><span class="tag">Benchmark Module</span></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="tabs" id="tabs">
+      <a href="#/" data-v="overview">Overview</a>
+      <a href="#/catalog" data-v="catalog">Job Catalog</a>
+      <a href="#/slot" data-v="slot">Slot a Job</a>
+      <a href="#/workbench" data-v="workbench">Org Workbench</a>
+      <a href="#/report" data-v="report">Benchmark Report</a>
+      <a href="#/market" data-v="market">Market Values</a>
+      <a href="#/rosetta" data-v="rosetta">Rosetta Stone</a>
+      <a href="#/admin" data-v="admin" class="admin-tab">Admin <span class="badge" id="queueBadge" hidden>0</span></a>
+    </nav>
+  </div>
+</header>
+<main id="view" class="wrap" tabindex="-1"></main>
+<footer class="foot wrap">
+  <span>© 2026 CryptoPayScale · Agile Dynamics</span>
+  <span class="mono" id="footMeta"></span>
+  <a href="/api/v1/openapi.yaml">API spec</a>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app/js/main.js"></script>
+</body>
+</html>

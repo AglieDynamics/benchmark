@@ -1,0 +1,528 @@
+{
+ "grades": [
+  {
+   "pointsBand": "34 - 39",
+   "name": "Level 1",
+   "low": 34,
+   "mid": 36,
+   "high": 39,
+   "index": 1
+  },
+  {
+   "pointsBand": "40 - 46",
+   "name": "Level 2",
+   "low": 40,
+   "mid": 43,
+   "high": 46,
+   "index": 2
+  },
+  {
+   "pointsBand": "47 - 53",
+   "name": "Level 3",
+   "low": 47,
+   "mid": 50,
+   "high": 53,
+   "index": 3
+  },
+  {
+   "pointsBand": "54 - 62",
+   "name": "Level 4",
+   "low": 54,
+   "mid": 58,
+   "high": 62,
+   "index": 4
+  },
+  {
+   "pointsBand": "63 - 72",
+   "name": "Level 5",
+   "low": 63,
+   "mid": 68,
+   "high": 72,
+   "index": 5
+  },
+  {
+   "pointsBand": "73 - 84",
+   "name": "Level 6",
+   "low": 73,
+   "mid": 78,
+   "high": 84,
+   "index": 6
+  },
+  {
+   "pointsBand": "85 - 97",
+   "name": "Level 7",
+   "low": 85,
+   "mid": 91,
+   "high": 97,
+   "index": 7
+  },
+  {
+   "pointsBand": "98 - 113",
+   "name": "Level 8",
+   "low": 98,
+   "mid": 106,
+   "high": 113,
+   "index": 8
+  },
+  {
+   "pointsBand": "114 - 134",
+   "name": "Level 9",
+   "low": 114,
+   "mid": 124,
+   "high": 134,
+   "index": 9
+  },
+  {
+   "pointsBand": "135 - 160",
+   "name": "Level 10",
+   "low": 135,
+   "mid": 148,
+   "high": 160,
+   "index": 10
+  },
+  {
+   "pointsBand": "161 - 191",
+   "name": "Level 11",
+   "low": 161,
+   "mid": 176,
+   "high": 191,
+   "index": 11
+  },
+  {
+   "pointsBand": "192 - 227",
+   "name": "Level 12",
+   "low": 192,
+   "mid": 210,
+   "high": 227,
+   "index": 12
+  },
+  {
+   "pointsBand": "228 - 268",
+   "name": "Level 13",
+   "low": 228,
+   "mid": 248,
+   "high": 268,
+   "index": 13
+  },
+  {
+   "pointsBand": "269 - 313",
+   "name": "Level 14",
+   "low": 269,
+   "mid": 291,
+   "high": 313,
+   "index": 14
+  },
+  {
+   "pointsBand": "314 - 370",
+   "name": "Level 15",
+   "low": 314,
+   "mid": 342,
+   "high": 370,
+   "index": 15
+  },
+  {
+   "pointsBand": "371 - 438",
+   "name": "Level 16",
+   "low": 371,
+   "mid": 404,
+   "high": 438,
+   "index": 16
+  },
+  {
+   "pointsBand": "439 - 518",
+   "name": "Level 17",
+   "low": 439,
+   "mid": 478,
+   "high": 518,
+   "index": 17
+  },
+  {
+   "pointsBand": "519 - 613",
+   "name": "Level 18",
+   "low": 519,
+   "mid": 566,
+   "high": 613,
+   "index": 18
+  },
+  {
+   "pointsBand": "614 - 734",
+   "name": "Level 19",
+   "low": 614,
+   "mid": 674,
+   "high": 734,
+   "index": 19
+  },
+  {
+   "pointsBand": "735 - 879",
+   "name": "Level 20",
+   "low": 735,
+   "mid": 807,
+   "high": 879,
+   "index": 20
+  },
+  {
+   "pointsBand": "880 - 1055",
+   "name": "Level 21",
+   "low": 880,
+   "mid": 968,
+   "high": 1055,
+   "index": 21
+  },
+  {
+   "pointsBand": "1056 - 1260",
+   "name": "Level 22",
+   "low": 1056,
+   "mid": 1158,
+   "high": 1260,
+   "index": 22
+  },
+  {
+   "pointsBand": "1261 - 1507",
+   "name": "Level 23",
+   "low": 1261,
+   "mid": 1384,
+   "high": 1507,
+   "index": 23
+  },
+  {
+   "pointsBand": "1508 - 1800",
+   "name": "Level 24",
+   "low": 1508,
+   "mid": 1654,
+   "high": 1800,
+   "index": 24
+  },
+  {
+   "pointsBand": "1801 - 2140",
+   "name": "Level 25",
+   "low": 1801,
+   "mid": 1970,
+   "high": 2140,
+   "index": 25
+  },
+  {
+   "pointsBand": "2141 - 2550",
+   "name": "Level 26",
+   "low": 2141,
+   "mid": 2346,
+   "high": 2550,
+   "index": 26
+  },
+  {
+   "pointsBand": "2551 - 3020",
+   "name": "Level 27",
+   "low": 2551,
+   "mid": 2786,
+   "high": 3020,
+   "index": 27
+  },
+  {
+   "pointsBand": "3021 - 3580",
+   "name": "Level 28",
+   "low": 3021,
+   "mid": 3300,
+   "high": 3580,
+   "index": 28
+  },
+  {
+   "pointsBand": "3581 - 4250",
+   "name": "Level 29",
+   "low": 3581,
+   "mid": 3916,
+   "high": 4250,
+   "index": 29
+  },
+  {
+   "pointsBand": "4251 - 5060",
+   "name": "Level 30",
+   "low": 4251,
+   "mid": 4656,
+   "high": 5060,
+   "index": 30
+  },
+  {
+   "pointsBand": "5061 - 6020",
+   "name": "Level 31",
+   "low": 5061,
+   "mid": 5540,
+   "high": 6020,
+   "index": 31
+  },
+  {
+   "pointsBand": "6021 - 7160",
+   "name": "Level 32",
+   "low": 6021,
+   "mid": 6590,
+   "high": 7160,
+   "index": 32
+  },
+  {
+   "pointsBand": "7161 - 8320",
+   "name": "Level 33",
+   "low": 7161,
+   "mid": 7740,
+   "high": 8320,
+   "index": 33
+  },
+  {
+   "pointsBand": "8321 - 9640",
+   "name": "Level 34",
+   "low": 8321,
+   "mid": 8980,
+   "high": 9640,
+   "index": 34
+  },
+  {
+   "pointsBand": "9641 - 11180",
+   "name": "Level 35",
+   "low": 9641,
+   "mid": 10410,
+   "high": 11180,
+   "index": 35
+  },
+  {
+   "pointsBand": "11181 - 12980",
+   "name": "Level 36",
+   "low": 11181,
+   "mid": 12080,
+   "high": 12980,
+   "index": 36
+  },
+  {
+   "pointsBand": "12981 - 15080",
+   "name": "Level 37",
+   "low": 12981,
+   "mid": 14030,
+   "high": 15080,
+   "index": 37
+  },
+  {
+   "pointsBand": "15081 - 17540",
+   "name": "Level 38",
+   "low": 15081,
+   "mid": 16310,
+   "high": 17540,
+   "index": 38
+  },
+  {
+   "pointsBand": "-",
+   "name": "-",
+   "low": 17540,
+   "mid": 17540,
+   "high": 17540,
+   "index": 39
+  }
+ ],
+ "aggregates": [
+  {
+   "code": "ANBS1",
+   "name": "Basic Salary - Monthly",
+   "divideBy": 12,
+   "kind": "A"
+  },
+  {
+   "code": "FaC",
+   "name": "Fixed Annual Cash - Monthly",
+   "divideBy": 12,
+   "kind": "A"
+  },
+  {
+   "code": "TE",
+   "name": "Total Earnings - Monthly",
+   "divideBy": 12,
+   "kind": "A"
+  },
+  {
+   "code": "AN_MN_PK",
+   "name": "Main Package - Monthly",
+   "divideBy": 12,
+   "kind": "A"
+  },
+  {
+   "code": "AN_MN_PK_LESS",
+   "name": "Main Package Less Bonus - Monthly",
+   "divideBy": 12,
+   "kind": "A"
+  },
+  {
+   "code": "STVP",
+   "name": "Short Term Variable Payments",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "ANBONUS2",
+   "name": "Real Paid Bonus",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "ANBONUSVB",
+   "name": "Performance Bonus",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "ANBONTGET",
+   "name": "Target Incentive Payment (%)",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "CONSOLAL",
+   "name": "Consolidated Allowance",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "HOUSAL",
+   "name": "Housing Allowance",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "TRANSAL",
+   "name": "Transport Allowance",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "MOBILEAL",
+   "name": "Mobile Allowance",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "EDUPCHILD",
+   "name": "Education Per Child",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "FURNITAL",
+   "name": "Furniture Allowance",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "UTILAL",
+   "name": "Utility Allowance",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "CARPRICE",
+   "name": "Car Price",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "TDC",
+   "name": "Total Direct Compensation",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "BV",
+   "name": "Benefit Values",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "TA",
+   "name": "Total Allowances",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "TR",
+   "name": "Total Remuneration",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "FAR",
+   "name": "Fixed Annual Remuneration",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "ANBS2",
+   "name": "Base Salary",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "ANTC",
+   "name": "Total Cash",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "MONTHSAL",
+   "name": "Monthly Salary",
+   "divideBy": 0,
+   "kind": "A"
+  },
+  {
+   "code": "NAT_CODE",
+   "name": "Nationality",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "GEOCODE",
+   "name": "Region",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "DIVISION",
+   "name": "Division",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "SEX",
+   "name": "Gender",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "MARITAL",
+   "name": "Marital Status",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "SPONSORSHI",
+   "name": "Sponsorship Status",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "BYR",
+   "name": "Birth Year",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "SEN_CY_YR",
+   "name": "Seniority in Company",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "SEN_JOB_YR",
+   "name": "Seniority in Job",
+   "divideBy": 0,
+   "kind": "C"
+  },
+  {
+   "code": "DEPARTMENT",
+   "name": "Department",
+   "divideBy": 0,
+   "kind": null
+  }
+ ]
+}

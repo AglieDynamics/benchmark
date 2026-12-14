@@ -1,0 +1,109 @@
+{
+ "source": "Benchmark Feedback Report \u2014 International Capital Trading (ICT format)",
+ "incumbents": [
+  {
+   "jobTitle": "Chief executive officer",
+   "hayPoints": 1384,
+   "hayRefLevel": 23,
+   "basicSalaryMonthly": 120000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Chief financial officer",
+   "hayPoints": 968,
+   "hayRefLevel": 21,
+   "basicSalaryMonthly": 90000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Construction director",
+   "hayPoints": 674,
+   "hayRefLevel": 19,
+   "basicSalaryMonthly": 68000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Property & facilities director",
+   "hayPoints": 566,
+   "hayRefLevel": 18,
+   "basicSalaryMonthly": 51000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Senior project manager",
+   "hayPoints": 478,
+   "hayRefLevel": 17,
+   "basicSalaryMonthly": 42000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Commercial / contracts manager",
+   "hayPoints": 342,
+   "hayRefLevel": 15,
+   "basicSalaryMonthly": 35000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Senior quantity surveyor",
+   "hayPoints": 291,
+   "hayRefLevel": 14,
+   "basicSalaryMonthly": 29000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Government relations officer",
+   "hayPoints": 248,
+   "hayRefLevel": 13,
+   "basicSalaryMonthly": 24000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Assistant property manager",
+   "hayPoints": 176,
+   "hayRefLevel": 11,
+   "basicSalaryMonthly": 20000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Purchasing officer",
+   "hayPoints": 148,
+   "hayRefLevel": 10,
+   "basicSalaryMonthly": 14000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "It technician",
+   "hayPoints": 124,
+   "hayRefLevel": 9,
+   "basicSalaryMonthly": 10000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Office boy",
+   "hayPoints": 106,
+   "hayRefLevel": 8,
+   "basicSalaryMonthly": 7000.0,
+   "currency": "AED",
+   "country": "AE"
+  },
+  {
+   "jobTitle": "Cleaner",
+   "hayPoints": 91,
+   "hayRefLevel": 7,
+   "basicSalaryMonthly": 5000.0,
+   "currency": "AED",
+   "country": "AE"
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "source": "Rosetta Stone QPM Edition v2015.1 (CC BY, gradar/QPM), re-anchored to the CPS spine",
+ "systems": {
+  "radford": {
+   "label": "Aon Radford (Job Level Charts)",
+   "key": "rad"
+  },
+  "tcm": {
+   "label": "Aon Hewitt (TCM JobLink)",
+   "key": "tcm"
+  },
+  "ipe": {
+   "label": "Mercer IPE (Position Class)",
+   "key": "ipe"
+  },
+  "ggs": {
+   "label": "WTW Global Grading (GGS)",
+   "key": "ggs"
+  },
+  "hay": {
+   "label": "Korn Ferry Hay (Reference Level)",
+   "key": "hay"
+  },
+  "gradar": {
+   "label": "gradar (grade)",
+   "key": "gradar"
+  },
+  "cps": {
+   "label": "CPS (native)",
+   "key": "cps"
+  }
+ },
+ "readAcross": [
+  {
+   "cps": "S1",
+   "rad": "Support Lvl 1 \u00b7 Entry",
+   "tcm": "S02",
+   "ipe": "45\u201351",
+   "ggs": 4,
+   "hay": 7,
+   "gradar": 4
+  },
+  {
+   "cps": "S2",
+   "rad": "Support Lvl 2 \u00b7 Intermediate",
+   "tcm": "S03",
+   "ipe": "45\u201351",
+   "ggs": 6,
+   "hay": 9,
+   "gradar": 6
+  },
+  {
+   "cps": "S3",
+   "rad": "Support Lvl 3 \u00b7 Senior",
+   "tcm": "S03",
+   "ipe": "45\u201351",
+   "ggs": 7,
+   "hay": 10,
+   "gradar": 7
+  },
+  {
+   "cps": "S4",
+   "rad": "Support Lvl 4 \u00b7 Highly Skilled",
+   "tcm": "S04",
+   "ipe": "50\u201354",
+   "ggs": 9,
+   "hay": 12,
+   "gradar": 9
+  },
+  {
+   "cps": "S5",
+   "rad": "Support Lvl 5 \u00b7 Specialist",
+   "tcm": "S04",
+   "ipe": "50\u201354",
+   "ggs": 11,
+   "hay": 14,
+   "gradar": 11
+  },
+  {
+   "cps": "P1",
+   "rad": "Prof Lvl 1 \u00b7 Entry",
+   "tcm": "I04",
+   "ipe": "45\u201351",
+   "ggs": 7,
+   "hay": 10,
+   "gradar": 7
+  },
+  {
+   "cps": "P2",
+   "rad": "Prof Lvl 2 \u00b7 Developing",
+   "tcm": "I05",
+   "ipe": "50\u201354",
+   "ggs": 9,
+   "hay": 12,
+   "gradar": 9
+  },
+  {
+   "cps": "P3",
+   "rad": "Prof Lvl 3 \u00b7 Career",
+   "tcm": "I05",
+   "ipe": "50\u201354",
+   "ggs": 11,
+   "hay": 14,
+   "gradar": 11
+  },
+  {
+   "cps": "P4",
+   "rad": "Prof Lvl 4 \u00b7 Advanced",
+   "tcm": "I06",
+   "ipe": "53\u201359",
+   "ggs": 13,
+   "hay": 16,
+   "gradar": 13
+  },
+  {
+   "cps": "P5",
+   "rad": "Prof Lvl 5 \u00b7 Expert",
+   "tcm": "I07",
+   "ipe": "53\u201359",
+   "ggs": 15,
+   "hay": 18,
+   "gradar": 15
+  },
+  {
+   "cps": "P6",
+   "rad": "Prof Lvl 6 \u00b7 Principal",
+   "tcm": "I08",
+   "ipe": "58\u201362",
+   "ggs": 17,
+   "hay": 20,
+   "gradar": 17
+  },
+  {
+   "cps": "P7",
+   "rad": "Prof Lvl 6+ \u00b7 Distinguished",
+   "tcm": "I09",
+   "ipe": "58\u201362",
+   "ggs": 18,
+   "hay": 21,
+   "gradar": 18
+  },
+  {
+   "cps": "M1",
+   "rad": "Mgmt Lvl 1 \u00b7 Supervisor",
+   "tcm": "M04",
+   "ipe": "50\u201354",
+   "ggs": 10,
+   "hay": 13,
+   "gradar": 10
+  },
+  {
+   "cps": "M2",
+   "rad": "Mgmt Lvl 2 \u00b7 Supervisor II",
+   "tcm": "M06",
+   "ipe": "53\u201359",
+   "ggs": 13,
+   "hay": 16,
+   "gradar": 13
+  },
+  {
+   "cps": "M3",
+   "rad": "Mgmt Lvl 3 \u00b7 Manager",
+   "tcm": "M06",
+   "ipe": "53\u201359",
+   "ggs": 14,
+   "hay": 17,
+   "gradar": 14
+  },
+  {
+   "cps": "M4",
+   "rad": "Mgmt Lvl 4 \u00b7 Senior Manager",
+   "tcm": "M08",
+   "ipe": "58\u201362",
+   "ggs": 16,
+   "hay": 19,
+   "gradar": 16
+  },
+  {
+   "cps": "M5",
+   "rad": "Mgmt Lvl 5 \u00b7 Director",
+   "tcm": "M09",
+   "ipe": "58\u201362",
+   "ggs": 18,
+   "hay": 21,
+   "gradar": 18
+  },
+  {
+   "cps": "M6",
+   "rad": "Mgmt Lvl 6 \u00b7 Senior Director",
+   "tcm": "EX10",
+   "ipe": "60\u201365",
+   "ggs": 20,
+   "hay": 23,
+   "gradar": 20
+  },
+  {
+   "cps": "E1",
+   "rad": "Exec Lvl 7 \u00b7 Vice-President",
+   "tcm": "EX12",
+   "ipe": "62\u201368",
+   "ggs": 22,
+   "hay": 25,
+   "gradar": "M-22"
+  },
+  {
+   "cps": "E2",
+   "rad": "Exec Lvl 8 \u00b7 Sr. Vice-President",
+   "tcm": "EX13",
+   "ipe": "66\u201373",
+   "ggs": 24,
+   "hay": 27,
+   "gradar": "M-24"
+  },
+  {
+   "cps": "E3",
+   "rad": "Exec \u00b7 Function Head / C-Suite",
+   "tcm": "EX14",
+   "ipe": "70\u201387",
+   "ggs": 26,
+   "hay": 29,
+   "gradar": "M-25+"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "catalogVersion": "1.0",
+ "levels": [
+  {
+   "id": "S1",
+   "stream": "S",
+   "name": "Support \u00b7 Entry",
+   "spine": 4
+  },
+  {
+   "id": "S2",
+   "stream": "S",
+   "name": "Support \u00b7 Intermediate",
+   "spine": 6
+  },
+  {
+   "id": "S3",
+   "stream": "S",
+   "name": "Support \u00b7 Senior",
+   "spine": 7
+  },
+  {
+   "id": "S4",
+   "stream": "S",
+   "name": "Support \u00b7 Highly Skilled",
+   "spine": 9
+  },
+  {
+   "id": "S5",
+   "stream": "S",
+   "name": "Support \u00b7 Specialist",
+   "spine": 11
+  },
+  {
+   "id": "P1",
+   "stream": "P",
+   "name": "Professional \u00b7 Entry (Analyst)",
+   "spine": 7
+  },
+  {
+   "id": "P2",
+   "stream": "P",
+   "name": "Professional \u00b7 Developing (Analyst II)",
+   "spine": 9
+  },
+  {
+   "id": "P3",
+   "stream": "P",
+   "name": "Professional \u00b7 Career (Associate)",
+   "spine": 11
+  },
+  {
+   "id": "P4",
+   "stream": "P",
+   "name": "Professional \u00b7 Advanced (Senior)",
+   "spine": 13
+  },
+  {
+   "id": "P5",
+   "stream": "P",
+   "name": "Professional \u00b7 Expert (Staff/Lead)",
+   "spine": 15
+  },
+  {
+   "id": "P6",
+   "stream": "P",
+   "name": "Professional \u00b7 Principal",
+   "spine": 17
+  },
+  {
+   "id": "P7",
+   "stream": "P",
+   "name": "Professional \u00b7 Distinguished",
+   "spine": 18
+  },
+  {
+   "id": "M1",
+   "stream": "M",
+   "name": "Management \u00b7 Supervisor",
+   "spine": 10
+  },
+  {
+   "id": "M2",
+   "stream": "M",
+   "name": "Management \u00b7 Senior Supervisor",
+   "spine": 13
+  },
+  {
+   "id": "M3",
+   "stream": "M",
+   "name": "Management \u00b7 Manager",
+   "spine": 14
+  },
+  {
+   "id": "M4",
+   "stream": "M",
+   "name": "Management \u00b7 Senior Manager",
+   "spine": 16
+  },
+  {
+   "id": "M5",
+   "stream": "M",
+   "name": "Management \u00b7 Director",
+   "spine": 18
+  },
+  {
+   "id": "M6",
+   "stream": "M",
+   "name": "Management \u00b7 Senior Director",
+   "spine": 20
+  },
+  {
+   "id": "E1",
+   "stream": "E",
+   "name": "Executive \u00b7 VP / Function Head",
+   "spine": 22
+  },
+  {
+   "id": "E2",
+   "stream": "E",
+   "name": "Executive \u00b7 SVP / Major Function",
+   "spine": 24
+  },
+  {
+   "id": "E3",
+   "stream": "E",
+   "name": "Executive \u00b7 C-Suite / President",
+   "spine": 26
+  }
+ ]
+}

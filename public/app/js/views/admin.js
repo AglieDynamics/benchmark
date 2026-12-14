@@ -1,0 +1,137 @@
+/* Admin console: review queue, quarantine, records pipeline, evidence, cycle publication, survey registrations. */
+import { state, api, html, h, header, fmt, bandPill, statusPill, gatesHtml, toast, toastErr, download, toCsv } from '../ui.js';
+import { refreshMeta } from '../main.js';
+
+const A = { tab: 'queue' };
+
+export default async function admin(el) {
+  if (!state.adminToken) return login(el);
+  try { await api('/admin/check', { admin: true }); } catch { state.adminToken = ''; return login(el); }
+  render(el);
+}
+
+function login(el) {
+  el.innerHTML = header('Restricted', 'Admin console', 'Reviewer and administrator access: review queue, quarantine, evidence verification and cycle publication. Every action is written to the access log.')
+    + `<div class="card" style="max-width:460px"><label class="f" for="tok">Admin token</label><input class="input" id="tok" type="password" autocomplete="current-password">
+      <div class="flex" style="margin-top:14px"><span class="note">Set via ADMIN_TOKEN on the server.</span><span class="spacer"></span><button class="btn btn-p" id="go">Sign in</button></div></div>`;
+  const go = async () => {
+    state.adminToken = el.querySelector('#tok').value.trim();
+    try { await api('/admin/check', { admin: true }); render(el); }
+    catch { state.adminToken = ''; toast('<b>Invalid token.</b>'); }
+  };
+  el.querySelector('#go').onclick = go;
+  el.querySelector('#tok').onkeydown = e => e.key === 'Enter' && go();
+}
+
+async function render(el) {
+  const tabs = [['queue', 'Review queue'], ['quarantine', 'Quarantine'], ['records', 'All records'], ['cycles', 'Cycles & publication'], ['survey', 'Survey registrations'], ['log', 'Access log']];
+  el.innerHTML = header('Restricted', 'Admin console', '')
+    + html`<div class="subtabs">${tabs.map(([k, l]) => h`<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${l}</button>`)}
+      <span class="spacer"></span><button class="btn btn-sm" id="out">Sign out</button></div><div id="pane"><div class="loading">Loading…</div></div>`;
+  el.querySelectorAll('.subtabs button[data-t]').forEach(b => b.onclick = () => { A.tab = b.dataset.t; render(el); });
+  el.querySelector('#out').onclick = () => { state.adminToken = ''; login(el); };
+  const pane = el.querySelector('#pane');
+  try {
+    await ({ queue: () => queue(pane, el, 'pending'), quarantine: () => queue(pane, el, 'quarantined'), records, cycles: () => cycles(pane, el), survey, log })[A.tab](pane);
+  } catch (e) { pane.innerHTML = html`<div class="card empty">${e.message}</div>`; }
+}
+
+async function queue(pane, el, status) {
+  const recs = await api('/records?status=' + status, { admin: true });
+  if (!recs.length) { pane.innerHTML = `<div class="card empty">${status === 'pending' ? 'Review queue is empty.' : 'Nothing in quarantine.'}</div>`; return; }
+  pane.innerHTML = html`<p class="note" style="margin-bottom:12px">${status === 'pending'
+    ? 'Records in the 60–74% band, leveling-first, or with level flags. Confirm the slot, re-slot to an alternative, or reject.'
+    : 'Records that failed a plausibility/statistical gate. Release (named override, logged) or keep quarantined.'}</p>
+    ${recs.map(r => h`<div class="card" style="margin-bottom:14px" data-id="${r.id}">
+      <div class="flex"><b>${r.title || r.jobTitle}</b><span class="note">${r.source?.kind === 'organization' ? r.source.name : 'Individual'} · ${r.tier} · ${r.country} · ${r.cycleId}</span>
+        <span class="spacer"></span>${statusPill(r.status)}</div>
+      <div class="flex" style="margin-top:8px">${bandPill(r.band)} <span class="note">Base ${fmt(r.baseAnnual)} USD</span>
+        ${r.derivedLevel ? h`<span class="note">· derived ${r.derivedLevel}</span>` : ''}
+        ${r.declaredLevel ? h`<span class="note">· declared ${r.declaredSystem} ${r.declaredLevel}</span>` : ''}
+        ${r.levelDistance != null ? h`<span class="pill ${r.levelDistance <= 2 ? 'g' : 'r'}">${r.levelDistance} spine steps</span>` : ''}
+        ${r.flags.map(f => h`<span class="pill y">${f}</span>`)}</div>
+      <div style="margin-top:8px">${gatesHtml(r.gates)}</div>
+      <div class="grid3" style="margin-top:12px">${(r.candidates.length ? r.candidates : [{ code: r.cpsCode, title: r.jobTitle, lvl: r.levelId, pct: r.matchPct, band: r.band }]).map(c => h`
+        <label class="opt" style="margin:0"><input type="radio" name="c-${r.id}" value="${c.code}" ${c.code === r.cpsCode ? 'checked' : ''}>
+          <b>${c.title}</b> <span class="pill b">${c.lvl}</span><div class="note mono">${c.code} · ${c.pct}%</div></label>`)}</div>
+      <div class="flex" style="margin-top:12px"><input class="input" style="flex:1;min-width:200px" placeholder="Reviewer note (stored in the trust ledger)" data-note>
+        <button class="btn btn-danger" data-act="reject">${status === 'quarantined' ? 'Keep quarantined' : 'Reject'}</button>
+        <button class="btn btn-p" data-act="accept">${status === 'quarantined' ? 'Release & accept' : 'Confirm slot'}</button></div>
+    </div>`)}`;
+  pane.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+    const card = b.closest('[data-id]'), id = card.dataset.id;
+    const action = b.dataset.act;
+    if (status === 'quarantined' && action === 'reject') return toast('Kept in quarantine.');
+    try {
+      const r = await api(`/review-queue/${id}/resolve`, { method: 'POST', admin: true, body: {
+        action, cpsCode: card.querySelector(`input[name="c-${id}"]:checked`)?.value, note: card.querySelector('[data-note]').value.trim() || undefined } });
+      toast(html`<b>${r.cpsCode}</b> → ${r.status}`);
+      await refreshMeta(); render(el);
+    } catch (e) { toastErr(e); }
+  });
+}
+
+async function records(pane) {
+  const recs = await api('/records', { admin: true });
+  pane.innerHTML = html`<div class="card"><div class="flex" style="margin-bottom:10px"><span class="note">${recs.length} most recent records</span><span class="spacer"></span><button class="btn btn-sm" id="csv">Export CSV</button></div>
+    <div class="scroll" style="max-height:70vh"><table class="t"><thead><tr><th>Created</th><th>Title / slot</th><th>Source</th><th>Tier</th><th class="num">Base</th><th>Gates</th><th>Evidence</th><th>Status</th><th></th></tr></thead>
+    <tbody>${recs.map(r => h`<tr data-id="${r.id}"><td class="note">${r.createdAt.slice(0, 16).replace('T', ' ')}<br>${r.cycleId}</td>
+      <td><b>${r.title || r.jobTitle}</b><div><span class="code">${r.cpsCode}</span> ${r.matchPct}%</div></td>
+      <td class="note">${r.source?.kind === 'organization' ? r.source.name : 'individual'}</td><td>${r.tier}</td><td class="num">${fmt(r.baseAnnual)}</td>
+      <td>${gatesHtml(r.gates)}</td>
+      <td>${r.evidenceStatus ? h`<span class="pill ${r.evidenceStatus === 'verified' ? 'g' : r.evidenceStatus === 'rejected' ? 'r' : 'y'}">${r.evidenceStatus}</span>
+        ${r.evidenceStatus === 'queued' ? h`<div style="margin-top:4px"><button class="btn btn-sm" data-ev="verified">Verify</button> <button class="btn btn-sm btn-danger" data-ev="rejected">Reject</button></div>` : ''}` : '—'}</td>
+      <td>${statusPill(r.status)}</td>
+      <td>${r.status !== 'erased' ? h`<button class="btn btn-sm btn-danger" data-erase>Erase subject</button>` : ''}</td></tr>`)}</tbody></table></div></div>`;
+  pane.querySelector('#csv').onclick = () => download('cps-records.csv', toCsv([['id', 'created', 'cycle', 'title', 'cps_code', 'level', 'match_pct', 'band', 'tier', 'base_annual', 'country', 'status'],
+    ...recs.map(r => [r.id, r.createdAt, r.cycleId, r.title || '', r.cpsCode, r.levelId, r.matchPct, r.band, r.tier, r.baseAnnual, r.country, r.status])]));
+  pane.querySelectorAll('[data-ev]').forEach(b => b.onclick = async () => {
+    try { await api(`/records/${b.closest('tr').dataset.id}/evidence/verify`, { method: 'POST', admin: true, body: { decision: b.dataset.ev } }); toast('Evidence ' + b.dataset.ev); records(pane); }
+    catch (e) { toastErr(e); }
+  });
+  pane.querySelectorAll('[data-erase]').forEach(b => b.onclick = async () => {
+    if (!confirm('Erase this subject’s identity and evidence (GDPR)? The pseudonymised record remains for aggregates. This cannot be undone.')) return;
+    try { await api(`/records/${b.closest('tr').dataset.id}/subject`, { method: 'DELETE', admin: true }); toast('Subject erased.'); records(pane); }
+    catch (e) { toastErr(e); }
+  });
+}
+
+async function cycles(pane, el) {
+  await refreshMeta();
+  const m = state.meta, c = m.recordCounts;
+  pane.innerHTML = html`<div class="grid2">
+    <div class="card"><h3>Open cycle · ${m.openCycle}</h3>
+      <p class="note">Publishing ages accepted records to the cycle date, aggregates each lens separately, applies the minimum-sample and 25% dominance rules,
+        rolls thin code cells up Focus → Area → Function → Level, marks records published and opens the next cycle. Pending and quarantined records stay out.</p>
+      <table class="t" style="margin-top:12px"><tbody><tr><td>Accepted, ready to publish</td><td class="num"><b>${c.accepted || 0}</b></td></tr>
+        <tr><td>Still in review</td><td class="num">${c.pending || 0}</td></tr><tr><td>Quarantined</td><td class="num">${c.quarantined || 0}</td></tr></tbody></table>
+      <div class="flex" style="margin-top:14px"><span class="spacer"></span><button class="btn btn-p" id="pub">Publish ${m.openCycle} →</button></div>
+      <div id="pubres"></div></div>
+    <div class="card"><h3>All cycles</h3><table class="t"><thead><tr><th>Cycle</th><th>Aged to</th><th>Status</th><th>Published</th></tr></thead>
+      <tbody>${m.cycles.map(x => h`<tr><td><b>${x.id}</b> ${x.synthetic ? h`<span class="pill y">synthetic</span>` : ''}</td><td>${x.agedTo}</td>
+        <td><span class="pill ${x.status === 'open' ? 'y' : 'g'}">${x.status}</span></td><td class="note">${x.publishedAt?.slice(0, 16).replace('T', ' ') || '—'}</td></tr>`)}</tbody></table></div></div>`;
+  pane.querySelector('#pub').onclick = async () => {
+    if (!confirm(`Publish ${m.openCycle}? Records join the published cut and the cycle closes. This cannot be undone.`)) return;
+    try {
+      const r = await api(`/cycles/${m.openCycle}/publish`, { method: 'POST', admin: true });
+      toast(html`<b>${r.cycleId} published</b> — ${r.published} cells live, ${r.suppressed} suppressed. Next open: ${r.nextOpenCycle}.`, 7000);
+      await refreshMeta(); render(el);
+    } catch (e) { toastErr(e); }
+  };
+}
+
+async function survey(pane) {
+  const rows = await api('/survey/registrations', { admin: true });
+  pane.innerHTML = html`<div class="card"><div class="flex" style="margin-bottom:10px"><span class="note">${rows.length} registrations from the survey page</span><span class="spacer"></span>
+    <button class="btn btn-sm" id="csv" ${rows.length ? '' : 'disabled'}>Export CSV</button></div>
+    ${rows.length ? h`<div class="scroll"><table class="t"><thead><tr><th>Received</th><th>Name</th><th>Title</th><th>Email</th><th>Organization</th><th>Country</th><th>Industry</th><th>Headcount</th><th>Cycle</th></tr></thead>
+    <tbody>${rows.map(r => h`<tr><td class="note">${r.created_at.slice(0, 16).replace('T', ' ')}</td><td>${r.first_name} ${r.last_name}</td><td>${r.job_title}</td><td>${r.email}</td><td>${r.organization}</td><td>${r.country}</td><td>${r.industry}</td><td>${r.headcount}</td><td class="note">${r.cycle}</td></tr>`)}</tbody></table></div>`
+      : h`<div class="empty">No registrations yet.</div>`}</div>`;
+  pane.querySelector('#csv').onclick = () => download('survey-registrations.csv', toCsv([Object.keys(rows[0]), ...rows.map(Object.values)]));
+}
+
+async function log(pane) {
+  const rows = await api('/admin/access-log', { admin: true });
+  pane.innerHTML = html`<div class="card"><div class="scroll" style="max-height:70vh"><table class="t"><thead><tr><th>At</th><th>Actor</th><th>Action</th><th>Target</th></tr></thead>
+    <tbody>${rows.map(r => h`<tr><td class="note">${r.at.replace('T', ' ').slice(0, 19)}</td><td>${r.actor}</td><td>${r.action}</td><td class="mono note">${r.target || ''}</td></tr>`)}</tbody></table></div></div>`;
+}

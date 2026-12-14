@@ -1,0 +1,14 @@
+{
+  "name": "cryptopayscale-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CryptoPayScale.io — marketing site + Benchmark Collection & Job Slotting web app (API + UI)",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "LOG_REQUESTS=1 node --watch server/index.js",
+    "test": "node src/cps-engine.test.js && node interop/cps-interop.test.js && node --test test/*.test.js"
+  },
+  "license": "UNLICENSED"
+}

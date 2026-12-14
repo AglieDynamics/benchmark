@@ -12,15 +12,38 @@ export default async function admin(el) {
 
 function login(el) {
   el.innerHTML = header('Restricted', 'Admin console', 'Reviewer and administrator access: review queue, quarantine, evidence verification and cycle publication. Every action is written to the access log.')
-    + `<div class="card" style="max-width:460px"><label class="f" for="tok">Admin token</label><input class="input" id="tok" type="password" autocomplete="current-password">
-      <div class="flex" style="margin-top:14px"><span class="note">Set via ADMIN_TOKEN on the server.</span><span class="spacer"></span><button class="btn btn-p" id="go">Sign in</button></div></div>`;
-  const go = async () => {
-    state.adminToken = el.querySelector('#tok').value.trim();
-    try { await api('/admin/check', { admin: true }); render(el); }
-    catch { state.adminToken = ''; toast('<b>Invalid token.</b>'); }
+    + `<form class="card" style="max-width:520px" id="loginForm" autocomplete="on">
+      <input type="text" name="username" value="admin" autocomplete="username" hidden>
+      <label class="f" for="tok">Admin token</label>
+      <div class="flex" style="flex-wrap:nowrap"><input class="input" id="tok" name="password" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" required>
+        <button class="btn" type="button" id="show" aria-label="Show token">Show</button></div>
+      <div id="err" class="banner warn" style="margin-top:12px" hidden></div>
+      <div class="flex" style="margin-top:14px"><span class="note">The value of <span class="mono">ADMIN_TOKEN</span> in your host’s environment settings (Render → Environment).</span>
+        <span class="spacer"></span><button class="btn btn-p" id="go" type="submit">Sign in</button></div></form>`;
+  const tok = el.querySelector('#tok'), err = el.querySelector('#err'), btn = el.querySelector('#go');
+  const fail = msg => { err.innerHTML = msg; err.hidden = false; };
+  el.querySelector('#show').onclick = e => {
+    const hidden = tok.type === 'password';
+    tok.type = hidden ? 'text' : 'password'; e.target.textContent = hidden ? 'Hide' : 'Show';
   };
-  el.querySelector('#go').onclick = go;
-  el.querySelector('#tok').onkeydown = e => e.key === 'Enter' && go();
+  const go = async ev => {
+    ev?.preventDefault();
+    // tolerate copy-paste artefacts: whitespace, quotes, a pasted "ADMIN_TOKEN=" or "Bearer " prefix
+    const value = tok.value.trim().replace(/^ADMIN_TOKEN\s*=\s*/i, '').replace(/^Bearer\s+/i, '').replace(/^["'`]|["'`]$/g, '').trim();
+    if (!value) return fail('Enter the admin token.');
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Checking…';
+    state.adminToken = value;
+    try { await api('/admin/check', { admin: true }); render(el); }
+    catch (e) {
+      state.adminToken = '';
+      fail(e.status === 401
+        ? '<b>Token not accepted.</b> It must match <span class="mono">ADMIN_TOKEN</span> exactly — copy it from Render → your service → Environment (click the eye icon).'
+        : `<b>Could not reach the server</b> (${e.status || 'network error'}). Check the service is running, then try again.`);
+      btn.disabled = false; btn.textContent = 'Sign in'; tok.select();
+    }
+  };
+  el.querySelector('#loginForm').onsubmit = go;
+  tok.focus();
 }
 
 async function render(el) {

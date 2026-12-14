@@ -8,7 +8,7 @@ No dependencies: Node ≥ 22.13 (uses the built-in `node:sqlite`). Nothing to in
 
 ```bash
 npm start            # http://localhost:3000
-npm test             # 21 engine + 28 interop + 15 end-to-end API tests
+npm test             # 21 engine + 28 interop + 21 API & platform-integration tests
 ```
 
 | URL | What |
@@ -29,6 +29,13 @@ npm test             # 21 engine + 28 interop + 15 end-to-end API tests
 - **Market Values**: published cells by level or by CPS code, with sample counts and suppressed or rolled-up labels.
 - **Rosetta Stone**: level converter plus the full read-across table, with attribution.
 - **Admin** (token): review queue with the top 3 candidates side by side, quarantine release, all records, T2 evidence verification, GDPR erasure, **cycle publication**, survey registrations, access log.
+
+## Send to platform
+
+**Admin → Cycles & platform → Send to platform** pushes a published cycle's aggregated market cells
+(never individual records) to the CryptoPayScale platform at www.cryptopayscale.io/app as a signed bundle.
+Set `PLATFORM_INGEST_URL` + `PLATFORM_SHARED_SECRET`; the platform-side contract, a ready Vercel endpoint and
+local testing are in [docs/PLATFORM_INTEGRATION.md](docs/PLATFORM_INTEGRATION.md).
 
 ## How the business rules are enforced (server-side)
 
@@ -56,6 +63,8 @@ npm test             # 21 engine + 28 interop + 15 end-to-end API tests
 | `LEDGER_KEY` | `dev-ledger-key` | **required**: keep it secret and stable, or the encrypted identities become unreadable |
 | `DATA_DIR` | `./var` | a persistent volume (SQLite DB + evidence files) |
 | `DB_PATH` | `$DATA_DIR/cps.sqlite` | |
+| `PLATFORM_INGEST_URL` | unset (button disabled) | platform endpoint, see docs/PLATFORM_INTEGRATION.md |
+| `PLATFORM_SHARED_SECRET` | unset | same value on the platform |
 
 ## Deploying
 

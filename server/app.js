@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { engine, data, jobByCode } from './reference.js';
 import { uuid } from './db.js';
 import * as S from './services.js';
+import { createPlatformClient } from './platform.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -45,7 +46,8 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 
-export function createApp({ db, adminToken, evidenceDir, log = () => {} }) {
+export function createApp({ db, adminToken, evidenceDir, log = () => {}, platform: platformCfg = {} }) {
+  const platform = createPlatformClient(db, platformCfg);
   const tokenHash = createHash('sha256').update(adminToken).digest();
   const isAdmin = req => {
     const m = /^Bearer\s+(.+)$/.exec(req.headers.authorization || '');
@@ -128,6 +130,12 @@ export function createApp({ db, adminToken, evidenceDir, log = () => {} }) {
   on('GET', '/admin/check', ({ req }) => (requireAdmin(req, 'login'), { ok: true }));
   on('GET', '/admin/access-log', ({ req }) => (requireAdmin(req, 'read-access-log'),
     db.prepare('SELECT * FROM access_log ORDER BY id DESC LIMIT 200').all()));
+
+  // platform integration (Send to platform) — published aggregates only
+  on('GET', '/platform/status', ({ req }) => (requireAdmin(req, 'platform-status'), platform.status()));
+  on('GET', '/platform/export/:cycleId', ({ req, p }) => (requireAdmin(req, 'platform-export', p.cycleId), platform.buildBundle(p.cycleId)));
+  on('POST', '/platform/sync/:cycleId', ({ req, p, body }) =>
+    platform.send(p.cycleId, { actor: requireAdmin(req, 'platform-sync', p.cycleId), allowSynthetic: body.allowSynthetic === true }));
 
   // market & reports
   on('GET', '/market/cells', ({ q }) => S.listCells(db, q));

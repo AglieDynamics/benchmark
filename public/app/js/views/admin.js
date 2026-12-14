@@ -47,7 +47,7 @@ function login(el) {
 }
 
 async function render(el) {
-  const tabs = [['queue', 'Review queue'], ['quarantine', 'Quarantine'], ['records', 'All records'], ['cycles', 'Cycles & publication'], ['survey', 'Survey registrations'], ['log', 'Access log']];
+  const tabs = [['queue', 'Review queue'], ['quarantine', 'Quarantine'], ['records', 'All records'], ['cycles', 'Cycles & platform'], ['survey', 'Survey registrations'], ['log', 'Access log']];
   el.innerHTML = header('Restricted', 'Admin console', '')
     + html`<div class="subtabs">${tabs.map(([k, l]) => h`<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${l}</button>`)}
       <span class="spacer"></span><button class="btn btn-sm" id="out">Sign out</button></div><div id="pane"><div class="loading">Loading…</div></div>`;
@@ -122,7 +122,19 @@ async function records(pane) {
 async function cycles(pane, el) {
   await refreshMeta();
   const m = state.meta, c = m.recordCounts;
-  pane.innerHTML = html`<div class="grid2">
+  const ps = await api('/platform/status', { admin: true });
+  const last = id => ps.syncs.find(x => x.cycleId === id);
+  pane.innerHTML = html`
+  <div class="card" style="margin-bottom:18px">
+    <div class="flex"><h3 style="margin:0">CryptoPayScale platform</h3>
+      ${ps.configured ? h`<span class="pill g">connected · ${ps.ingestHost}</span>` : h`<span class="pill n">not connected</span>`}
+      <span class="spacer"></span><a class="btn btn-sm" href="https://www.cryptopayscale.io/app" target="_blank" rel="noopener">Open the platform ↗</a></div>
+    <p class="note" style="margin-top:8px">“Send to platform” pushes a published cycle’s <b>aggregated market cells</b> (both lenses, base / TCC / TDC) to the platform as a signed bundle.
+      Individual records, employer names and suppressed cells never leave the module. Re-sending a cycle replaces it on the platform.</p>
+    ${ps.configured ? '' : h`<div class="banner info" style="margin-top:10px">To connect, set <span class="mono">PLATFORM_INGEST_URL</span> and <span class="mono">PLATFORM_SHARED_SECRET</span>
+      in the server environment (Render → Environment). Until then you can download a cycle’s bundle as JSON.</div>`}
+  </div>
+  <div class="grid2">
     <div class="card"><h3>Open cycle · ${m.openCycle}</h3>
       <p class="note">Publishing ages accepted records to the cycle date, aggregates each lens separately, applies the minimum-sample and 25% dominance rules,
         rolls thin code cells up Focus → Area → Function → Level, marks records published and opens the next cycle. Pending and quarantined records stay out.</p>
@@ -130,9 +142,33 @@ async function cycles(pane, el) {
         <tr><td>Still in review</td><td class="num">${c.pending || 0}</td></tr><tr><td>Quarantined</td><td class="num">${c.quarantined || 0}</td></tr></tbody></table>
       <div class="flex" style="margin-top:14px"><span class="spacer"></span><button class="btn btn-p" id="pub">Publish ${m.openCycle} →</button></div>
       <div id="pubres"></div></div>
-    <div class="card"><h3>All cycles</h3><table class="t"><thead><tr><th>Cycle</th><th>Aged to</th><th>Status</th><th>Published</th></tr></thead>
-      <tbody>${m.cycles.map(x => h`<tr><td><b>${x.id}</b> ${x.synthetic ? h`<span class="pill y">synthetic</span>` : ''}</td><td>${x.agedTo}</td>
-        <td><span class="pill ${x.status === 'open' ? 'y' : 'g'}">${x.status}</span></td><td class="note">${x.publishedAt?.slice(0, 16).replace('T', ' ') || '—'}</td></tr>`)}</tbody></table></div></div>`;
+    <div class="card"><h3>All cycles</h3><div class="scroll"><table class="t"><thead><tr><th>Cycle</th><th>Status</th><th>Platform</th><th></th></tr></thead>
+      <tbody>${m.cycles.map(x => { const l = last(x.id); return h`<tr data-cycle="${x.id}" data-synthetic="${x.synthetic ? 1 : 0}">
+        <td><b>${x.id}</b> ${x.synthetic ? h`<span class="pill y">synthetic</span>` : ''}<div class="note">aged to ${x.agedTo}</div></td>
+        <td><span class="pill ${x.status === 'open' ? 'y' : 'g'}">${x.status}</span><div class="note">${x.publishedAt?.slice(0, 16).replace('T', ' ') || ''}</div></td>
+        <td>${l ? h`<span class="pill ${l.status === 'sent' ? 'g' : 'r'}" title="${l.detail || ''}">${l.status}</span><div class="note">${l.at.slice(0, 16).replace('T', ' ')}</div>` : h`<span class="note">—</span>`}</td>
+        <td style="white-space:nowrap">${x.status === 'published' ? h`<button class="btn btn-sm btn-p" data-send ${ps.configured && x.liveCells ? '' : 'disabled'}>Send to platform</button>
+          <button class="btn btn-sm" data-json ${x.liveCells ? '' : 'disabled'}>JSON</button>` : ''}</td></tr>`; })}</tbody></table></div>
+      ${ps.syncs.length ? h`<details style="margin-top:12px"><summary class="note">Send history (${ps.syncs.length})</summary><table class="t"><tbody>${ps.syncs.map(x => h`<tr>
+        <td class="note">${x.at.slice(0, 16).replace('T', ' ')}</td><td><b>${x.cycleId}</b></td><td><span class="pill ${x.status === 'sent' ? 'g' : 'r'}">${x.status}</span></td>
+        <td class="note">${x.dashboards} dashboards · ${x.detail || ''}</td></tr>`)}</tbody></table></details>` : ''}</div></div>`;
+  pane.querySelectorAll('[data-send]').forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'), id = tr.dataset.cycle, synthetic = tr.dataset.synthetic === '1';
+    if (!confirm(synthetic
+      ? `${id} is the SYNTHETIC demo market. Send it to the platform as test data (it is flagged synthetic in the bundle)?`
+      : `Send the published market cells of ${id} to the CryptoPayScale platform? If the platform already has ${id}, it is replaced.`)) return;
+    b.disabled = true; b.textContent = 'Sending…';
+    try {
+      const r = await api(`/platform/sync/${id}`, { method: 'POST', admin: true, body: { allowSynthetic: synthetic } });
+      toast(r.status === 'sent' ? html`<b>${id} sent to the platform</b> — ${r.dashboards} dashboards delivered.` : html`<b>Send failed</b> — ${r.detail}`, 7000);
+    } catch (e) { toastErr(e); }
+    render(el);
+  });
+  pane.querySelectorAll('[data-json]').forEach(b => b.onclick = async () => {
+    const id = b.closest('tr').dataset.cycle;
+    try { download(`cps-platform-bundle-${id}.json`, JSON.stringify(await api(`/platform/export/${id}`, { admin: true }), null, 1), 'application/json'); }
+    catch (e) { toastErr(e); }
+  });
   pane.querySelector('#pub').onclick = async () => {
     if (!confirm(`Publish ${m.openCycle}? Records join the published cut and the cycle closes. This cannot be undone.`)) return;
     try {

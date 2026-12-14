@@ -25,3 +25,7 @@ services:
         generateValue: true
       - key: LEDGER_KEY         # encrypts identities; generated once — never change it after launch
         generateValue: true
+      - key: PLATFORM_INGEST_URL     # the platform endpoint that receives cycle bundles — fill in when the platform side is live
+        sync: false
+      - key: PLATFORM_SHARED_SECRET  # signs every send; give the same value to the platform (docs/PLATFORM_INTEGRATION.md)
+        generateValue: true

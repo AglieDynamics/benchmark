@@ -1,4 +1,4 @@
-/** Entry point: node server/index.js  (env: PORT, DB_PATH, ADMIN_TOKEN, LEDGER_KEY, DATA_DIR) */
+/** Entry point: node server/index.js  (env: PORT, DB_PATH, ADMIN_TOKEN, LEDGER_KEY, DATA_DIR, PLATFORM_INGEST_URL, PLATFORM_SHARED_SECRET) */
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.js';
@@ -22,7 +22,8 @@ setLedgerKey(ledgerKey);
 
 const db = openDb(process.env.DB_PATH || join(DATA_DIR, 'cps.sqlite'));
 const server = createApp({ db, adminToken, evidenceDir: join(DATA_DIR, 'evidence'),
-  log: process.env.LOG_REQUESTS ? console.log : () => {} });
+  log: process.env.LOG_REQUESTS ? console.log : () => {},
+  platform: { ingestUrl: process.env.PLATFORM_INGEST_URL, secret: process.env.PLATFORM_SHARED_SECRET } });
 
 server.listen(PORT, () => {
   console.log(`CryptoPayScale running → http://localhost:${PORT}`);

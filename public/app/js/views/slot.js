@@ -67,7 +67,7 @@ function s2(el) {
     bind() {
       el.querySelectorAll('.match').forEach(c => {
         const pick = () => { W.pick = c.dataset.code; render(el); };
-        c.onclick = pick; c.onkeydown = e => e.key === 'Enter' && pick();
+        c.onclick = pick; c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
       });
       el.querySelector('#back').onclick = () => { W.step = 1; render(el); };
       el.querySelector('#back1')?.addEventListener('click', e => { e.preventDefault(); W.step = 1; render(el); });

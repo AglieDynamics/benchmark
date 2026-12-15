@@ -42,7 +42,7 @@ function s1(el) {
         if (W.desc.length < 30) return toast('<b>Add more detail</b> — at least 30 characters describing the work.');
         try {
           W.matches = await api('/slotting/match', { method: 'POST', body: { description: W.desc, titleHint: W.title, topN: 5 } });
-          W.pick = W.matches[0].band === 'leveling' ? null : W.matches[0].job.code;
+          W.pick = null;   // the user picks the job that covers ≥75% of their role (MVP behaviour)
           W.step = 2; render(el);
         } catch (e) { toastErr(e); }
       };
@@ -56,12 +56,13 @@ function s2(el) {
   return { html: html`
     ${low ? h`<div class="banner warn" style="margin-bottom:14px"><b>No strong content match (&lt;60%).</b> Leveling-first: answer the six factors next, then pick the closest job from the list or
       <a href="#" id="back1">add more detail</a> and re-score.</div>` : ''}
-    <p class="note" style="margin-bottom:12px">Top candidates by description similarity. Pick the one that covers ≥75% of your job.</p>
+    <p class="note" style="margin-bottom:12px">Top candidates by description similarity. Pick the one that covers ≥75% of your job — title is irrelevant.</p>
     ${W.matches.map(m => h`<div class="match ${W.pick === m.job.code ? 'sel' : ''}" data-code="${m.job.code}" tabindex="0">
       <div class="top"><b>${m.job.title}</b><span class="code">${m.job.code}</span><span class="pct">${m.pct}%</span></div>
       <div class="flex note" style="margin-top:4px">${m.job.mod} · ${m.job.fn} · ${m.job.area}<span class="spacer"></span>${bandPill(m.band)}</div>
       <div class="bar"><i style="width:${m.pct}%"></i></div>
-      <div class="note">${m.job.desc}</div></div>`)}
+      <div class="note">${m.job.desc}</div>
+      ${W.pick === m.job.code ? h`<p class="note" style="margin-top:8px;color:var(--ink)"><b>The 75% question:</b> does this describe at least three-quarters of your actual job?</p>` : ''}</div>`)}
     <div class="flex" style="margin-top:16px"><button class="btn" id="back">← Back</button><span class="spacer"></span>
       <button class="btn btn-p" id="go" ${W.pick ? '' : 'disabled'}>Confirm match → leveling check</button></div>`,
     bind() {
